@@ -20,7 +20,12 @@ return [
     'allowed_methods' => ['*'],
 
     'allowed_origins' => env('CORS_ALLOWED_ORIGINS')
-        ? array_map('trim', explode(',', env('CORS_ALLOWED_ORIGINS')))
+        ? array_values(array_unique(array_merge(
+            array_map('trim', explode(',', env('CORS_ALLOWED_ORIGINS'))),
+            env('APP_ENV', 'production') !== 'production'
+                ? ['http://localhost:8081', 'http://127.0.0.1:8081']
+                : []
+        )))
         : ['*'],
 
     'allowed_origins_patterns' => [],
